@@ -93,7 +93,14 @@ O script demora cerca de meio minuto, porque trata uma palavra de cada vez.
 
 ## 6. Resultados e exemplos
 
-Das 12 598 palavras diferentes do treino, 12 578 ficaram com abreviatura. As 20 que faltam são palavras feitas só de vogais.
+Das 12 598 palavras diferentes do treino, 12 578 ficaram com abreviatura. As 20 que faltam (12 598 − 12 578 = 20) são palavras feitas só de vogais, como "a", "o", "e", "é", "ao", "ou", "eu" e "aí". Aparecem também alguns números romanos ("ii", "iii"). Para as encontrar, usou-se este comando:
+
+```bash
+gawk '{print $2}' resultados/frequencias_treino.txt | grep -v '[^aeiouáàâãéêíóôõú]'
+```
+
+- `gawk '{print $2}'` fica só com a palavra.
+- `grep -v '[^aeiouáàâãéêíóôõú]'` apaga as palavras que têm alguma letra que não é vogal. Assim, ficam só as que são feitas apenas de vogais.
 
 As palavras mais frequentes:
 
@@ -136,7 +143,8 @@ gawk '{print $1}' resultados/abreviaturas_contracao.txt | sort | uniq -c | gawk 
 **Quantas são**
 
 - 1 937 abreviaturas servem para mais do que uma palavra.
-- Essas abreviaturas cobrem **6 141 palavras**, ou seja, quase metade do dicionário (49%).
+- Essas abreviaturas cobrem **6 141 palavras**.
+- O dicionário tem 12 578 abreviaturas, por isso 6 141 / 12 578 = 0,49. Ou seja, quase metade das palavras (**49%**) tem uma abreviatura partilhada com outra palavra.
 
 **As piores**
 
